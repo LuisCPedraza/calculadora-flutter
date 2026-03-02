@@ -1,17 +1,55 @@
-# mi_primera_app
+# Calculadora en Flutter
 
-A new Flutter project.
+App móvil hecha con **Flutter** que implementa una **calculadora básica** con interfaz tipo “calculadora de teléfono”.
 
-## Getting Started
+## Tecnologías
 
-This project is a starting point for a Flutter application.
+- **Lenguaje:** Dart
+- **Framework/UI:** Flutter (Material)
+- **Plataformas:** Android / iOS / Web / Desktop (según tu instalación de Flutter)
 
-A few resources to get you started if this is your first Flutter project:
+## Librerías utilizadas
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- `flutter/material.dart` (widgets, tema y componentes UI)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+No se usan paquetes externos adicionales.
+
+## Qué hace la calculadora
+
+- Entrada de números (`0–9`) y decimal (`.`)
+- Operaciones: **+**, **−**, **×**, **÷**
+- **C** (limpiar todo)
+- **+/-** (cambiar signo)
+- **%** (porcentaje)
+- **=** (calcular)
+
+## Cómo funciona (resumen)
+
+La pantalla principal es `CalculatorScreen` en [lib/screens/calculator_screen.dart](lib/screens/calculator_screen.dart).
+
+- El método `_buttonPressed()` recibe el texto del botón y deriva a la acción correcta.
+- Se mantienen dos estados principales:
+	- `_currentNumber`: número que el usuario está escribiendo.
+	- `_num1` y `_operandNotifier`: primer operando y operador seleccionado.
+- Para actualizar el display se usan `ValueNotifier<String>`:
+	- `_outputNotifier`: lo que se muestra (resultado o número actual).
+	- `_operandNotifier`: operador actual (cuando aplica).
+
+### Métodos principales
+
+- `_handleNumber(String)`: construye el número (dígitos y decimal).
+- `_handleOperand(String)`: guarda el operador y prepara el siguiente número.
+- `_calculate({bool isFinalCalculation = true})`: ejecuta la operación seleccionada.
+- `_calculatePercentage()`: aplica porcentaje según el contexto.
+- `_toggleSign()`: cambia el signo del número actual.
+- `_clear()`: reinicia la calculadora.
+
+## Ejecutar el proyecto
+
+- `flutter pub get`
+- `flutter run`
+
+## Calidad
+
+- `flutter analyze` sin issues
+- Test de widget: [test/widget_test.dart](test/widget_test.dart) (ejemplo: `2 + 3 = 5`)
